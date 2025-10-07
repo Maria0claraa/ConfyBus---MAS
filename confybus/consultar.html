@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa da Viagem</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Estilização do mapa */
+        #map {
+            height: 70vh;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            border: 2px solid #6c757d;
+            border-radius: 8px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilização do título */
+        .map-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <img src="imagens/confybus_logo_preto.png" alt="ConfyBus" width="50" height="50">
+            <a class="navbar-brand" href="index.html">ConfyBus</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" style="margin-left: 100px;" href="consultar_reservas.html">Consulta a tua
+                            reserva</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" style="margin-left: 100px;" href="consultar.html">Acompanha a tua viagem</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" style="margin-left: 100px;" href="help.html">Ajuda</a>
+                    </li>
+                </ul>
+                <div class="d-flex ms-auto" id="user_or_login">
+                    <!-- Login/User Button Will Be Inserted Here -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <div class="container my-5">
+        <h2 class="map-title">Mapa de Percurso</h2>
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js" defer></script>
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            try {
+                // Criação do mapa com uma visão mais ampla (zoom out) e centralizada entre Porto e Aveiro
+                var map = L.map('map').setView([40.895, -8.632], 9); // Coordenadas centralizadas e zoom 9
+
+                // Adiciona o mapa de fundo usando OpenStreetMap
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(map);
+
+                // Criação da rota entre Porto e Aveiro sem o painel de controle
+                var routeControl = L.Routing.control({
+                    waypoints: [
+                        L.latLng(41.14961, -8.61099), // Porto
+                        L.latLng(40.64063, -8.65379)  // Aveiro
+                    ],
+                    routeWhileDragging: true,
+                    lineOptions: {
+                        styles: [{ color: 'red', weight: 4 }] // Linha vermelha
+                    },
+                    createMarker: function () { return null; }, // Remove os marcadores padrão dos waypoints
+                    show: false  // Esconde o painel de indicações de rota
+                }).addTo(map);
+            } catch (error) {
+                console.error("Erro ao carregar o mapa ou a rota:", error);
+                alert("Ocorreu um erro ao carregar o mapa. Tente novamente.");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

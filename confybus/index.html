@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConfyBus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body onload="insertLoginModal(), islogged()">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <img src="imagens/confybus_logo_preto.png" alt="ConfyBus" width="50" height="50">
+      <a class="navbar-brand" style="margin-right: 100px;" href="index.html">ConfyBus</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" style="margin-right: 90px; margin-left: 10px;" href="consultar_reservas.html">Consulta a tua reserva</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" style="margin-right: 90px; margin-left: 10px;" href="consultar.html">Acompanha a tua viagem</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" style="margin-right: 90px; margin-left: 10px;" href="help.html">Ajuda</a>
+          </li>
+        </ul>
+        <div class="d-flex ms-auto" id="user_or_login">
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div id="myModal"></div>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="userSidebar" aria-labelledby="userSidebarLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="userSidebarLabel">Bem-vindo, <span id="userName"></span></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled">
+        <li><a href="consultar_reservas.html" class="btn btn-link text-decoration-none">Consultar Reserva</a></li>
+        <li><a href="#" class="btn btn-link text-decoration-none">Acompanhar Viagem</a></li>
+        <li><a href="consultar_pontos.html" class="btn btn-link text-decoration-none">Consultar Pontos</a></li>
+        <li><a href="#" class="btn btn-link text-decoration-none">Ajuda</a></li>
+      </ul>
+      <button class="btn btn-danger w-100" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="position-relative">
+    <img src="imagens/homepage_bus.png" alt="Bus" class="w-100" style="object-fit: cover; height: 400px;">
+    <div class="position-absolute top-10 start-50 translate-middle w-75 bg-white shadow-lg rounded p-3">
+      <form class="row g-3 align-items-end">
+        <div class="col-md-2">
+          <label for="departureCity" class="form-label"><i class="bi bi-geo-alt"></i> Ponto de Partida</label>
+          <select id="departureCity" class="form-select">
+            <option selected>Selecione...</option>
+            <option value="Lisboa">Lisboa</option>
+            <option value="Porto">Porto</option>
+            <option value="Coimbra">Coimbra</option>
+            <option value="Aveiro">Aveiro</option>
+            <option value="Faro">Faro</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label for="arrivalCity" class="form-label"><i class="bi bi-geo-alt-fill"></i> Ponto de Chegada</label>
+          <select id="arrivalCity" class="form-select">
+            <option selected>Selecione...</option>
+            <option value="Lisboa">Lisboa</option>
+            <option value="Porto">Porto</option>
+            <option value="Coimbra">Coimbra</option>
+            <option value="Aveiro">Aveiro</option>
+            <option value="Faro">Faro</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <label for="departureDate" class="form-label"><i class="bi bi-calendar"></i> Data de Ida</label>
+          <input type="date" class="form-control" id="departureDate">
+        </div>
+
+        <div class="col-md-3">
+          <label for="returnDate" class="form-label"><i class="bi bi-calendar-event"></i> Data de Regresso</label>
+          <input type="date" class="form-control" id="returnDate" disabled>
+        </div>
+
+        <div class="col-md-2">
+          <button type="button" class="btn btn-secondary w-100" onclick="redirectToSearchPage()">
+            Pesquisar
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <hr class="mt-10" style="border: 0.5px solid #363437; margin-top:90px">
+
+  <div class="card mb-5 shadow-lg"
+    style="margin-left: 100px; margin-right: 100px; margin-top: 40px; overflow: hidden; border-radius: 10px;">
+    <div class="row g-0">
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">Quem somos?</h5>
+          <p class="card-text">
+            A ConfyBus é a tua solução digital para viajar de autocarro de forma simples, confortável e segura.
+            A nossa plataforma foi criada para facilitar o planeamento das tuas viagens, permitindo-te:
+          <ul>
+            <li>Pesquisar e comparar opções de forma rápida;</li>
+            <li>Reservar bilhetes em poucos cliques;</li>
+            <li>Acompanhar a tua viagem em tempo real;</li>
+            <li>Gerir cancelamentos e reembolsos sem complicações.</li>
+          </ul>
+          </p>
+        </div>
+      </div>
+      <!-- Right side: Image -->
+      <div class="col-md-4">
+        <img class="img-fluid" src="imagens/mulher_mala.jpg" alt="Card image cap"
+          style="height: 100%; object-fit: cover;">
+      </div>
+    </div>
+  </div>
+  <div class="card mb-5 shadow-lg"
+    style="margin-left: 100px; margin-right: 100px; margin-top: 40px; overflow: hidden; border-radius: 10px;">
+    <div class="row g-0">
+      <!-- Left side: Text -->
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">Parcerias que fazem a diferença</h5>
+          <p class="card-text">
+            A ConfyBus não é apenas uma plataforma para passageiros, também somos parceiros de empresas regionais
+            de transporte público, apoiando-as em:
+          <ul>
+            <li>Gerir horários e rotas de forma eficiente;</li>
+            <li>Monitorizar o desempenho das frotas em tempo real;</li>
+            <li>Analisar dados de passageiros para melhorar os serviços.</li>
+          </ul>
+          </p>
+        </div>
+      </div>
+      <!-- Right side: Image -->
+      <div class="col-md-4">
+        <img class="img-fluid" src="imagens/variosautocarros.jpg" alt="Card image cap"
+          style="height: 100%; object-fit: cover;">
+      </div>
+    </div>
+  </div>
+
+  <hr class="mt-10" style="border: 0.5px solid #363437; margin-top:20px;">
+  <div class="container-fluid d-flex justify-content-between align-items-center" style="margin-bottom: 20px;">
+    <div class="d-flex align-items-center">
+      <img src="imagens/confybus_logo_preto.png" alt="ConfyBus" width="30" height="30">
+      <a class="navbar-brand ms-2" href="index.html" style="font-size: small;">ConfyBus</a>
+    </div>
+    <a class="navbar-brand" href="loginoperador.html" style="font-size: small;">Login para Operadores</a>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+  <script src="scripts/main.js"></script>
+  <script src="scripts/loginevents.js"></script>
+</body>
+
+</html>

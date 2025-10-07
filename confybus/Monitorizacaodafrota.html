@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ComfyBus Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <style>
+        /* General page styling */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #C0C0C0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Blue top bar */
+        .header {
+            width: 100%;
+            background-color: #4682B4;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            font-size: 20px;
+        }
+
+        .header img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .header button {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .header button:hover {
+            background-color: #e11d48;
+        }
+
+        /* Container for content */
+        .container {
+            padding: 20px;
+            width: 100%;
+            max-width: 700px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .container h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .container select {
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+
+        .container select:focus {
+            outline: none;
+            border-color: #4682B4;
+        }
+
+        .container img {
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .back-button {
+            background-color: #6b7280;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .back-button:hover {
+            background-color: #4b5563;
+        }
+
+        /* Error message */
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .container {
+                width: 90%;
+                padding: 15px;
+            }
+
+            .container h2 {
+                font-size: 20px;
+            }
+        }
+
+        /* Estilo para o link dentro do botão */
+        button a {
+            color: white;
+            /* Cor do texto do link */
+            text-decoration: none;
+            /* Remove o sublinhado */
+            font-size: 16px;
+            /* Define o tamanho da fonte */
+            padding: 5px 10px;
+            /* Tamanho do botão */
+            border-radius: 5px;
+            /* Bordas arredondadas */
+            display: inline-block;
+            /* Garante que o link se comporte como um botão */
+        }
+
+        /* Hover do botão com link */
+        button a:hover {
+            background-color: #e11d48;
+            /* Cor de fundo quando o link é hover */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>
+            <img alt="ComfyBus logo" src="imagens/Confybus_Dashboard.png" />
+        </h1>
+        <button>
+            <a href="index.html" class="button-link">Terminar Sessão</a>
+        </button>
+    </div>
+
+    <div class="container">
+        <h2>Monitorização da Frota</h2>
+        <select id="citySelector" onchange="updateImage()">
+            <option value="">Selecionar Zona</option>
+            <option value="Faro">Faro</option>
+            <option value="Lisboa">Lisboa</option>
+            <option value="Oporto">Porto</option>
+            <option value="Aveiro">Aveiro</option>
+            <option value="Coimbra">Coimbra</option>
+        </select>
+        <img id="cityImage" alt="Mapa com rotas e localizações" src="imagens/Mapa.png" />
+        <button class="back-button" onclick="goToDashboard()">Voltar à Dashboard</button>
+    </div>
+    <script>
+        function updateImage() {
+            const city = document.getElementById('citySelector').value;
+            const image = document.getElementById('cityImage');
+
+            switch (city) {
+                case 'Faro':
+                    image.src = 'imagens/Faro.jpg';
+                    break;
+                case 'Lisboa':
+                    image.src = 'imagens/Lisboa.jpg';
+                    break;
+                case 'Oporto':
+                    image.src = 'imagens/Porto.jpg';
+                    break;
+                case 'Aveiro':
+                    image.src = 'imagens/Aveiro.jpg';
+                    break;
+                case 'Coimbra':
+                    image.src = 'imagens/Coimbra.jpg';
+                    break;
+                default:
+                    image.src = 'imagens/Mapa.png';
+                    break;
+            }
+        }
+
+        function goToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+
+</html>

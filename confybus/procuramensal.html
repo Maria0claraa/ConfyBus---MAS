@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráfico de Reservas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* General page styling */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #C0C0C0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Blue top bar */
+        .header {
+            width: 100%;
+            background-color: #4682B4;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            font-size: 20px;
+        }
+
+        .header img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* Styling for the "Terminar Sessão" button */
+        .logout-button {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .logout-button:hover {
+            background-color: #e11d48;
+        }
+
+        /* Container for content */
+        .container {
+            padding: 20px;
+            width: 100%;
+            max-width: 700px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .container h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .container select {
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+
+        .container select:focus {
+            outline: none;
+            border-color: #4682B4;
+        }
+
+        .container img {
+            width: 100%;
+            max-width: 600px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .container {
+                width: 90%;
+                padding: 15px;
+            }
+
+            .container h2 {
+                font-size: 20px;
+            }
+        }
+
+        .back-button {
+            background-color: #6b7280;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .back-button:hover {
+            background-color: #4b5563;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img src="imagens/Confybus_Dashboard.png" alt="ConfyBus logo" class="logo" />
+        <!-- Button placed in the header -->
+        <button class="logout-button">
+            <a href="index.html" style="color: white; text-decoration: none;">Terminar Sessão</a>
+        </button>
+    </div>
+
+    <div class="container">
+        <h2>Gráfico de Reservas Mensais</h2>
+        <canvas id="reservasChart"></canvas>
+    </div>
+    <button class="back-button" onclick="goToDashboard()">Voltar à Dashboard</button>
+    <script>
+        // Dados do gráfico
+        const labels = [
+            "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+            "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+        ];
+        const data = [3200, 4300, 5100, 6500, 10500, 15000, 21000, 24500, 17800, 7400, 6100, 16300];
+
+        // Configuração do gráfico
+        const config = {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Reservas",
+                    data: data,
+                    borderColor: "rgba(128, 0, 128, 1)", // Cor da linha (roxa)
+                    backgroundColor: "rgba(128, 0, 128, 0.3)", // Cor da área abaixo (roxo claro)
+                    fill: true,
+                    tension: 0.4, // Curvatura da linha
+                    pointRadius: 5, // Tamanho dos pontos
+                    pointBackgroundColor: "rgba(128, 0, 128, 1)" // Cor dos pontos
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false // Oculta a legenda
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Meses"
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Número de Reservas"
+                        },
+                        ticks: {
+                            stepSize: 5000, // Passos no eixo Y
+                            callback: function (value) {
+                                if (value % 5000 === 0) {
+                                    return value; // Mostra apenas 0, 5000, 10000, etc.
+                                }
+                            }
+                        },
+                        min: 0,
+                        max: 25000 // Limita o eixo Y
+                    }
+                }
+            }
+        };
+
+        // Renderiza o gráfico
+        const ctx = document.getElementById("reservasChart").getContext("2d");
+        new Chart(ctx, config);
+        function goToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+
+</body>
+
+</html>

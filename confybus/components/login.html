@@ -1,0 +1,32 @@
+<!-- Modal -->
+<!-- Página diferente para que possa ser usado noutras páginas-->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalLabel">Faz login na tua conta</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email:</label>
+                        <input type="email" class="form-control" id="email" placeholder="Insira o seu email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password:</label>
+                        <input type="password" class="form-control" id="password" placeholder="Insira a sua Password">
+                    </div>
+                </form>
+                <p class="text-center mt-3">
+                    Não tens conta?
+                    <a href="criar_conta.html" class="text-decoration-underline">Cria uma.</a>
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="submit" onclick="login()" class="btn btn-primary">Sign In</button>
+            </div>
+        </div>
+    </div>
+</div>
